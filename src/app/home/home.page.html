@@ -1,20 +1,113 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+  <ion-toolbar color="primary">
+    <ion-title>Tugas 2 - Praktikum</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+  <h2 class="title">Selamat Datang 👋</h2>
+  <p class="subtitle">Silakan isi data untuk melihat hasil perhitungan</p>
+
+  <!-- ============================== -->
+  <!-- 1. Operasi Hitung Dua Bilangan -->
+  <!-- ============================== -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Operasi Dua Bilangan</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-input label="Bilangan 1" type="number"
+                 [(ngModel)]="num1"></ion-input>
+
+      <ion-input label="Bilangan 2" type="number"
+                 [(ngModel)]="num2"></ion-input>
+
+      <ion-button expand="block" color="primary" (click)="hitungOperasi()">
+        Hitung
+      </ion-button>
+
+      <div class="result-box" *ngIf="hasilTambah !== null">
+        <p>Penjumlahan: <b>{{ hasilTambah }}</b></p>
+        <p>Pengurangan: <b>{{ hasilKurang }}</b></p>
+        <p>Perkalian: <b>{{ hasilKali }}</b></p>
+        <p>Pembagian: <b>{{ hasilBagi }}</b></p>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- ========================= -->
+  <!-- 2. Hitung Berat Ideal     -->
+  <!-- ========================= -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Berat Badan Ideal</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-input label="Tinggi Badan (cm)" type="number"
+                 [(ngModel)]="tinggi"></ion-input>
+
+      <ion-select label="Jenis Kelamin" [(ngModel)]="gender">
+        <ion-select-option value="pria">Pria</ion-select-option>
+        <ion-select-option value="wanita">Wanita</ion-select-option>
+      </ion-select>
+
+      <ion-button expand="block" color="primary" (click)="hitungBeratIdeal()">
+        Hitung
+      </ion-button>
+
+      <div class="result-box" *ngIf="hasilBerat !== null">
+        Berat ideal Anda adalah: <b>{{ hasilBerat }} kg</b>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- ========================== -->
+  <!-- 3. Ganjil / Genap          -->
+  <!-- ========================== -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Ganjil atau Genap</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-input label="Masukkan Angka" type="number"
+                 [(ngModel)]="angkaGG"></ion-input>
+
+      <ion-button expand="block" color="primary" (click)="cekGanjilGenap()">
+        Cek
+      </ion-button>
+
+      <div class="result-box" *ngIf="hasilGG">
+        Hasil: <b>{{ hasilGG }}</b>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- ========================== -->
+  <!-- 4. Bilangan Prima dari NIM -->
+  <!-- ========================== -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Bilangan Prima dari NIM</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-input label="Masukkan NIM" type="number"
+                 [(ngModel)]="nim"></ion-input>
+
+      <ion-button expand="block" color="primary" (click)="cariPrima()">
+        Proses
+      </ion-button>
+
+      <div class="result-box" *ngIf="primaList.length > 0">
+        <p><b>Batas:</b> {{ batasPrima }}</p>
+        <p>Bilangan Prima:</p>
+        <p><b>{{ primaList.join(', ') }}</b></p>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
 </ion-content>
